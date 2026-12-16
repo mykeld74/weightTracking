@@ -12,7 +12,6 @@
 		photoThumbSrc,
 		photoViewLabels,
 		photoViews,
-		previousSameViewPhoto,
 		type PhotoDay,
 		type PhotoMeta,
 		type PhotoView
@@ -456,13 +455,10 @@
 
 <!-- Lightbox Modal -->
 {#if lightbox}
-	{@const ghost = previousSameViewPhoto(days, lightbox.recordedOn, lightbox.view)}
 	<PhotoLightbox
 		src={lightbox.src}
 		label={lightbox.label}
 		filename={photoFileName(lightbox.recordedOn, lightbox.view)}
-		ghostSrc={ghost ? photoSrc(ghost) : null}
-		ghostLabel={ghost ? ghost.recordedOn.slice(0, 10) : 'Previous'}
 		onCrop={() => {
 			const active = lightbox;
 			if (active) {
