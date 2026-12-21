@@ -3,7 +3,8 @@ import { eq } from 'drizzle-orm';
 import type { Actions, PageServerLoad } from './$types';
 import { APIError } from 'better-auth/api';
 import { auth } from '$lib/server/auth';
-import { requireApprovedUser } from '$lib/server/access';
+import { requireAdmin, requireApprovedUser } from '$lib/server/access';
+import { isAdmin } from '$lib/tracking/users';
 import { db } from '$lib/server/db';
 import { user } from '$lib/server/db/schema';
 import { consumeAll, pruneThrottle } from '$lib/server/throttle';
@@ -16,11 +17,12 @@ import { ORIGIN } from '$app/env/private';
 
 export const load: PageServerLoad = async (event) => {
 	const current = requireApprovedUser(event);
+	const canUseApi = isAdmin(current);
 	const [profile, apiKeys] = await Promise.all([
 		loadUserProfile(current.id),
-		listApiKeys(current.id)
+		canUseApi ? listApiKeys(current.id) : []
 	]);
-	return { profile, apiKeys, reviewUrl: `${ORIGIN}/api/review` };
+	return { profile, canUseApi, apiKeys, reviewUrl: `${ORIGIN}/api/review` };
 };
 
 export const actions: Actions = {
@@ -137,7 +139,7 @@ export const actions: Actions = {
 		};
 	},
 	createApiKey: async (event) => {
-		const current = requireApprovedUser(event);
+		const current = requireAdmin(event);
 		const formData = await event.request.formData();
 		const name = formData.get('name')?.toString() ?? '';
 
@@ -151,7 +153,7 @@ export const actions: Actions = {
 		};
 	},
 	revokeApiKey: async (event) => {
-		const current = requireApprovedUser(event);
+		const current = requireAdmin(event);
 		const formData = await event.request.formData();
 		const id = formData.get('id')?.toString() ?? '';
 		if (!id) return fail(400, { apiKeyMessage: 'Missing key.' });

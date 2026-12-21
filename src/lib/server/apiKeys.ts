@@ -83,6 +83,7 @@ export async function requireApiKeyUser(event: RequestEvent, tokenOverride?: str
 			userId: user.id,
 			name: user.name,
 			approvedAt: user.approvedAt,
+			role: user.role,
 			birthday: user.birthday,
 			heightInches: user.heightInches,
 			gender: user.gender,
@@ -95,6 +96,7 @@ export async function requireApiKeyUser(event: RequestEvent, tokenOverride?: str
 
 	if (!row) error(401, 'Invalid API key');
 	if (!row.approvedAt) error(403, 'Account is awaiting approval');
+	if (row.role !== 'admin') error(403, 'API access is limited to admins');
 
 	await db.update(apiKey).set({ lastUsedAt: new Date() }).where(eq(apiKey.id, row.keyId));
 
