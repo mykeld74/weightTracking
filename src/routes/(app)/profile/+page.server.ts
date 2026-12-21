@@ -11,10 +11,16 @@ import { loadUserProfile, recomputeCompositionForUser } from '$lib/server/profil
 import { inchesFromFeetAndInches, isBiologicalSex } from '$lib/tracking/compositionCalc';
 import { isIsoDate } from '$lib/tracking/dates';
 import { parseOptionalNumber } from '$lib/server/form';
+import { createApiKey, listApiKeys, revokeApiKey } from '$lib/server/apiKeys';
+import { ORIGIN } from '$app/env/private';
 
 export const load: PageServerLoad = async (event) => {
 	const current = requireApprovedUser(event);
-	return { profile: await loadUserProfile(current.id) };
+	const [profile, apiKeys] = await Promise.all([
+		loadUserProfile(current.id),
+		listApiKeys(current.id)
+	]);
+	return { profile, apiKeys, reviewUrl: `${ORIGIN}/api/review` };
 };
 
 export const actions: Actions = {
@@ -129,5 +135,28 @@ export const actions: Actions = {
 			success: true,
 			passwordMessage: 'Password updated. Other devices were signed out.'
 		};
+	},
+	createApiKey: async (event) => {
+		const current = requireApprovedUser(event);
+		const formData = await event.request.formData();
+		const name = formData.get('name')?.toString() ?? '';
+
+		const result = await createApiKey(current.id, name);
+		if (!result.ok) return fail(400, { apiKeyMessage: result.message });
+
+		return {
+			success: true,
+			newApiKey: result.token,
+			apiKeyMessage: 'Key created. Copy it now — it will not be shown again.'
+		};
+	},
+	revokeApiKey: async (event) => {
+		const current = requireApprovedUser(event);
+		const formData = await event.request.formData();
+		const id = formData.get('id')?.toString() ?? '';
+		if (!id) return fail(400, { apiKeyMessage: 'Missing key.' });
+
+		await revokeApiKey(current.id, id);
+		return { success: true, apiKeyMessage: 'Key revoked.' };
 	}
 };

@@ -140,6 +140,24 @@ export const invitation = pgTable(
 	]
 );
 
+// Personal read-only keys for /api/review. Only the SHA-256 of the token is
+// stored; the plaintext is shown once at creation.
+export const apiKey = pgTable(
+	'api_key',
+	{
+		id: text('id').primaryKey(),
+		userId: text('user_id')
+			.notNull()
+			.references(() => user.id, { onDelete: 'cascade' }),
+		name: text('name').notNull(),
+		tokenHash: text('token_hash').notNull().unique(),
+		tokenPrefix: text('token_prefix').notNull(),
+		lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
+		createdAt: timestamp('created_at').defaultNow().notNull()
+	},
+	(table) => [index('api_key_user_id_idx').on(table.userId)]
+);
+
 // Rolling counters for the sign-in / sign-up form actions. Better Auth's own
 // limiter only covers requests routed through /api/auth, so the form actions —
 // which call `auth.api.*` directly — need their own shared-state throttle.
