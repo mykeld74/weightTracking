@@ -87,10 +87,10 @@
 	<section class="card">
 		<div class="section-head">
 			<div>
-				<h2>Claude API access</h2>
+				<h2>API access</h2>
 				<p>
-					Create a read-only key so Claude (or any script) can pull your composition, measurements,
-					GLP-1 and photo dates as JSON. Keys can't change anything.
+					Create a read-only key to pull your composition, measurements, GLP-1 and photo dates as
+					JSON. Keys can't change anything.
 				</p>
 			</div>
 		</div>
@@ -100,7 +100,7 @@
 		<form class="key-form" method="post" action="?/createApiKey" use:enhance>
 			<label class="field">
 				Key name
-				<input type="text" name="name" placeholder="Claude" maxlength="60" />
+				<input type="text" name="name" placeholder="e.g. Home script" maxlength="60" />
 			</label>
 			<div class="auth-actions">
 				<button class="primary-btn" type="submit">Create key</button>

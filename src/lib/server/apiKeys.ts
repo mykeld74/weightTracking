@@ -38,7 +38,7 @@ export async function createApiKey(
 	userId: string,
 	name: string
 ): Promise<{ ok: true; token: string } | { ok: false; message: string }> {
-	const trimmed = name.trim().slice(0, 60) || 'Claude';
+	const trimmed = name.trim().slice(0, 60) || 'API key';
 
 	const existing = await listApiKeys(userId);
 	if (existing.length >= maxKeysPerUser) {
@@ -65,10 +65,10 @@ export async function revokeApiKey(userId: string, id: string): Promise<void> {
  * Resolve `Authorization: Bearer <key>` to an approved user. Session cookies are
  * deliberately not accepted here so the key is the only way in.
  */
-export async function requireApiKeyUser(event: RequestEvent) {
+export async function requireApiKeyUser(event: RequestEvent, tokenOverride?: string) {
 	const header = event.request.headers.get('authorization') ?? '';
 	const match = /^Bearer\s+(\S+)$/i.exec(header);
-	const token = match?.[1] ?? '';
+	const token = tokenOverride ?? match?.[1] ?? '';
 	if (!token.startsWith(tokenPrefix)) error(401, 'Missing or malformed API key');
 
 	const ipThrottle = await consume(`apikey:ip:${event.getClientAddress()}`, {
