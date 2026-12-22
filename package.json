@@ -18,6 +18,7 @@
 		"db:studio": "drizzle-kit studio",
 		"db:upgrade": "node --env-file-if-exists=.env scripts/migrate.mjs",
 		"admin:bootstrap": "node --env-file-if-exists=.env scripts/bootstrap-admin.mjs",
+		"seed:demo": "node --env-file-if-exists=.env scripts/seed-demo.mjs",
 		"auth:schema": "auth generate --config src/lib/server/auth.ts --output src/lib/server/db/auth.schema.ts --yes"
 	},
 	"devDependencies": {

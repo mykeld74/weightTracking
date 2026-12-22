@@ -36,6 +36,27 @@ to `mike@msdweb.pro`, when no address is given. On a fresh database, create
 the first account at `/signup` (no invite needed when there are zero users),
 then run bootstrap.
 
+## Demo account
+
+A single fictional account exists so the dashboard can be screenshotted or
+handed to someone trying the app, without showing anyone's real measurements.
+
+```sh
+pnpm seed:demo --dry-run   # print exactly what it would insert, change nothing
+pnpm seed:demo             # create or reset the demo account
+```
+
+Set `DEMO_PASSWORD` in `.env` first (at least 12 characters) — the script reads
+it from the environment and never prints it. `DEMO_EMAIL` and `DEMO_NAME`
+override the defaults (`demo@bodyledger.us`, "Demo User"); the email's local
+part must start with `demo`, so the script cannot be pointed at a real account.
+It also refuses to touch an account with the `admin` role.
+
+Re-running is a reset: it replaces every composition, measurement, and GLP-1
+row on that account with the same generated history (fixed seed), and sets the
+password again from `DEMO_PASSWORD`. Photos are left empty. The account is
+always a regular, approved user.
+
 ## Database changes
 
 Routine schema edits go through Drizzle:
