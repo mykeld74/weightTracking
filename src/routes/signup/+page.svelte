@@ -28,6 +28,9 @@
 				If <strong>{form.sentTo}</strong> is new to Body Ledger, we have sent it a confirmation link.
 				It expires in one hour. If you already have an account, sign in or reset your password.
 			</p>
+			<p class="muted">
+				Don’t see it? <strong>Check your spam or junk folder.</strong>
+			</p>
 			<div class="auth-actions">
 				<a class="primary-btn" href={resolve('/login')}>Back to sign in</a>
 			</div>

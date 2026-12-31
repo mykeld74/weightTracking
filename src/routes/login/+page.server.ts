@@ -69,7 +69,8 @@ export const actions: Actions = {
 				// Only reachable with the right password, so it reveals nothing to a stranger.
 				if (error.body?.code === 'EMAIL_NOT_VERIFIED') {
 					return fail(403, {
-						message: 'Confirm your email first. We have just sent you a new link.'
+						message:
+							'Confirm your email first. We have just sent you a new link. If you don’t see it, check your spam or junk folder.'
 					});
 				}
 				return fail(400, { message: signInFailed });
