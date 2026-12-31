@@ -1,10 +1,17 @@
 [
 	{
-		"relation": ["delegate_permission/common.handle_all_urls"],
+		"relation": [
+			"delegate_permission/common.handle_all_urls"
+		],
 		"target": {
 			"namespace": "android_app",
 			"package_name": "us.bodyledger.app",
-			"sha256_cert_fingerprints": ["25:EE:78:30:03:70:2D:5F:9C:EE:75:1B:2C:DE:0F:7C:2A:DB:0C:DF:B2:16:73:F9:D1:2E:19:05:78:84:7C:94"]
+			"sha256_cert_fingerprints": [
+				"25:EE:78:30:03:70:2D:5F:9C:EE:75:1B:2C:DE:0F:7C:2A:DB:0C:DF:B2:16:73:F9:D1:2E:19:05:78:84:7C:94",
+				"37:05:86:AF:06:AD:FB:FB:54:93:61:DA:EF:9E:86:86:2A:2C:D6:EA:9E:C1:A6:DB:51:B8:07:3B:31:EB:BD:7F",
+				"27:91:2F:48:67:E1:BD:9F:9B:72:A4:83:66:91:F3:98:94:82:2F:BA:0D:84:69:96:96:69:75:09:4F:D3:6E:C8",
+				"59:77:23:25:36:BC:2A:5E:93:6F:DF:5E:88:47:C4:16:41:48:29:75:80:20:78:05:B0:0A:5D:AF:56:E9:0F:E2"
+			]
 		}
 	}
 ]
