@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PrivacyLink from '$lib/components/PrivacyLink.svelte';
 	import { clearCache } from '$lib/client/staleCache';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
@@ -54,6 +55,6 @@
 			</div>
 		</form>
 		<p class="muted legal-link">New here? <a href={resolve('/signup')}>Create an account</a></p>
-		<p class="muted legal-link"><a href={resolve('/privacy')}>Privacy policy</a></p>
+		<p class="muted legal-link"><PrivacyLink /></p>
 	</section>
 </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PrivacyLink from '$lib/components/PrivacyLink.svelte';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import BrandMark from '$lib/components/BrandMark.svelte';
@@ -61,6 +62,6 @@
 				</div>
 			</form>
 		{/if}
-		<p class="muted legal-link"><a href={resolve('/privacy')}>Privacy policy</a></p>
+		<p class="muted legal-link"><PrivacyLink /></p>
 	</section>
 </div>

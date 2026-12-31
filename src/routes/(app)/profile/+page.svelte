@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PrivacyLink from '$lib/components/PrivacyLink.svelte';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import ProfileBodyForm from '$lib/components/ProfileBodyForm.svelte';
@@ -93,7 +94,7 @@
 			</div>
 		</div>
 		<div class="account-links">
-			<a class="ghost-btn" href={resolve('/privacy')}>Privacy policy</a>
+			<PrivacyLink class="ghost-btn" />
 			<a class="danger-btn" href={resolve('/delete-account')}>Delete account</a>
 		</div>
 	</section>
@@ -183,7 +184,7 @@
 		gap: 16px;
 	}
 
-	.account-links a {
+	.account-links > :global(a) {
 		text-decoration: none;
 	}
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PrivacyLink from '$lib/components/PrivacyLink.svelte';
 	import { clearCache } from '$lib/client/staleCache';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
@@ -71,7 +72,7 @@
 				</div>
 			{/if}
 		{/if}
-		<p class="muted footer-links"><a href={resolve('/privacy')}>Privacy policy</a></p>
+		<p class="muted footer-links"><PrivacyLink /></p>
 	</section>
 </div>
 
