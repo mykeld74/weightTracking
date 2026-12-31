@@ -1,1 +1,10 @@
-[]
+[
+	{
+		"relation": ["delegate_permission/common.handle_all_urls"],
+		"target": {
+			"namespace": "android_app",
+			"package_name": "us.bodyledger.app",
+			"sha256_cert_fingerprints": ["25:EE:78:30:03:70:2D:5F:9C:EE:75:1B:2C:DE:0F:7C:2A:DB:0C:DF:B2:16:73:F9:D1:2E:19:05:78:84:7C:94"]
+		}
+	}
+]
