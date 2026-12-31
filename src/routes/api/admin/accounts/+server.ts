@@ -4,7 +4,6 @@ import type { RequestHandler } from './$types';
 import { db } from '$lib/server/db';
 import { user } from '$lib/server/db/schema';
 import { requireAdminApi } from '$lib/server/access';
-import { listOpenInvites } from '$lib/server/invite';
 
 /**
  * Account fields only. An admin manages who can get in; this is never a route
@@ -22,10 +21,7 @@ const accountColumns = {
 export const GET: RequestHandler = async (event) => {
 	requireAdminApi(event);
 
-	const [accounts, invites] = await Promise.all([
-		db.select(accountColumns).from(user).orderBy(asc(user.createdAt)),
-		listOpenInvites()
-	]);
+	const accounts = await db.select(accountColumns).from(user).orderBy(asc(user.createdAt));
 
-	return json({ accounts, invites }, { headers: { 'Cache-Control': 'private, no-store' } });
+	return json({ accounts }, { headers: { 'Cache-Control': 'private, no-store' } });
 };

@@ -21,7 +21,7 @@ export const user = pgTable('user', {
 	role: text('role', { enum: ['user', 'admin'] })
 		.default('user')
 		.notNull(),
-	// Null until an invited signup (or an admin) approves the account.
+	// Set at signup; an admin clears it to revoke access.
 	approvedAt: timestamp('approved_at'),
 	// Body profile used for BMI / BMR / metabolic age calculations.
 	birthday: date('birthday', { mode: 'string' }),

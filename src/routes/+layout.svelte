@@ -1,4 +1,6 @@
 <script lang="ts">
+	import '@fontsource-variable/bricolage-grotesque/opsz.css';
+	import '@fontsource-variable/figtree';
 	import '../app.css';
 	import { asset } from '$app/paths';
 
@@ -7,13 +9,8 @@
 
 <svelte:head>
 	<link rel="icon" type="image/png" href={asset('/favicon.png')} />
-	<link rel="apple-touch-icon" href={asset('/favicon.png')} />
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-	<link
-		href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Figtree:wght@400;500;600&display=swap"
-		rel="stylesheet"
-	/>
+	<link rel="apple-touch-icon" href={asset('/icons/apple-touch-icon.png')} />
+	<link rel="manifest" href={asset('/manifest.webmanifest')} />
 </svelte:head>
 
 {@render children()}

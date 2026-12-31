@@ -2,17 +2,10 @@ import { ORIGIN, BETTER_AUTH_SECRET } from '$app/env/private';
 import { betterAuth } from 'better-auth/minimal';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
-import { APIError } from 'better-auth/api';
 import { getRequestEvent } from '$app/server';
 import { db } from '$lib/server/db';
 import * as schema from '$lib/server/db/schema';
-import { sendPasswordResetEmail } from '$lib/server/email';
-import {
-	consumeInvite,
-	findOpenInviteByToken,
-	inviteTokenFromContext,
-	isFirstAccount
-} from '$lib/server/invite';
+import { sendPasswordResetEmail, sendVerificationEmail } from '$lib/server/email';
 
 export const auth = betterAuth({
 	baseURL: ORIGIN,
@@ -21,10 +14,20 @@ export const auth = betterAuth({
 	emailAndPassword: {
 		enabled: true,
 		revokeSessionsOnPasswordReset: true,
+		// Signup is open, so nobody gets in until they prove they own the address.
+		requireEmailVerification: true,
 		sendResetPassword: async ({ user, url }) => {
 			// sendPasswordResetEmail never throws, so a Resend outage cannot turn
 			// this endpoint into an account-existence oracle.
 			await sendPasswordResetEmail({ to: user.email, name: user.name, url });
+		}
+	},
+	emailVerification: {
+		sendOnSignUp: true,
+		sendOnSignIn: true,
+		autoSignInAfterVerification: true,
+		sendVerificationEmail: async ({ user, url }) => {
+			await sendVerificationEmail({ to: user.email, name: user.name, url });
 		}
 	},
 	user: {
@@ -67,35 +70,8 @@ export const auth = betterAuth({
 	databaseHooks: {
 		user: {
 			create: {
-				before: async (created, ctx) => {
-					const token = inviteTokenFromContext(ctx);
-					const invite = await findOpenInviteByToken(token);
-					if (invite && invite.email === created.email.toLowerCase()) {
-						return {
-							data: {
-								role: 'user',
-								approvedAt: new Date()
-							}
-						};
-					}
-
-					if (await isFirstAccount()) {
-						return {
-							data: {
-								role: 'user',
-								approvedAt: new Date()
-							}
-						};
-					}
-
-					throw APIError.from('BAD_REQUEST', {
-						message: 'Invitation required',
-						code: 'INVITE_REQUIRED'
-					});
-				},
-				after: async (_created, ctx) => {
-					await consumeInvite(inviteTokenFromContext(ctx));
-				}
+				// `approvedAt` stays as the admin's off switch: revoking clears it.
+				before: async () => ({ data: { role: 'user', approvedAt: new Date() } })
 			}
 		}
 	},

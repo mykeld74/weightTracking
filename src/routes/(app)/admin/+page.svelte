@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import InvitePanel from '$lib/components/InvitePanel.svelte';
 	import { formatDisplayDate } from '$lib/tracking/dates';
 	import Skeleton from '$lib/components/Skeleton.svelte';
 	import { asyncData } from '$lib/client/asyncData.svelte';
@@ -39,28 +38,19 @@
 		<p class={['flash', { ok: Boolean(form.success) }]}>{form.message}</p>
 	{/if}
 
-	{#if admin.current}
-		<div class={{ revalidating: admin.isStale }}>
-			<InvitePanel invites={admin.current.invites} />
-		</div>
-	{:else if admin.error}
+	{#if admin.error}
 		<p class="flash">{admin.error}</p>
-	{:else}
-		<div class="card panel-skeleton">
-			<Skeleton height="20px" width="40%" />
-			<Skeleton height="44px" />
-		</div>
 	{/if}
 
 	<section class="card">
 		<div class="section-head">
 			<div>
-				<h2>Awaiting approval</h2>
+				<h2>Access revoked</h2>
 				<p>
 					{#if !admin.current}
 						Loading accounts…
 					{:else if pending.length === 0}
-						Nothing waiting. Revoked accounts show up here.
+						Accounts you revoke show up here.
 					{:else}
 						{pending.length} account{pending.length === 1 ? '' : 's'} cannot sign in yet.
 					{/if}
@@ -74,7 +64,7 @@
 				{/each}
 			</div>
 		{:else if pending.length === 0}
-			<p class="empty">No pending requests.</p>
+			<p class="empty">No revoked accounts.</p>
 		{:else}
 			<ul class="account-list">
 				{#each pending as account (account.id)}
@@ -82,12 +72,12 @@
 						<span class="who">
 							<strong>{account.name}</strong>
 							<small>{account.email}</small>
-							<small>Requested {formatDisplayDate(isoDay(account.createdAt))}</small>
+							<small>Joined {formatDisplayDate(isoDay(account.createdAt))}</small>
 						</span>
 						<span class="actions">
 							<form method="post" action="?/approve" use:enhance>
 								<input type="hidden" name="id" value={account.id} />
-								<button class="primary-btn" type="submit">Approve</button>
+								<button class="primary-btn" type="submit">Restore access</button>
 							</form>
 							<form
 								method="post"
@@ -111,7 +101,7 @@
 				<h2>Active accounts</h2>
 				<p>
 					{#if admin.current}
-						{active.length} approved · admins can manage accounts but never see others’ data
+						{active.length} active · admins can manage accounts but never see others’ data
 					{:else}
 						Loading accounts…
 					{/if}
@@ -137,9 +127,7 @@
 							</strong>
 							<small>{account.email}</small>
 							<small
-								>Approved {formatDisplayDate(
-									isoDay(account.approvedAt ?? account.createdAt)
-								)}</small
+								>Since {formatDisplayDate(isoDay(account.approvedAt ?? account.createdAt))}</small
 							>
 						</span>
 						{#if !self}
@@ -181,23 +169,6 @@
 	.panel-skeleton {
 		display: grid;
 		gap: 12px;
-	}
-
-	.revalidating {
-		animation: dim-refreshing 140ms ease-out 350ms forwards;
-	}
-
-	@keyframes dim-refreshing {
-		to {
-			opacity: 0.6;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.revalidating {
-			animation: none;
-			opacity: 0.6;
-		}
 	}
 
 	.account-list {

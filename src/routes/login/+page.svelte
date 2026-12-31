@@ -1,10 +1,13 @@
 <script lang="ts">
+	import { clearCache } from '$lib/client/staleCache';
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import BrandMark from '$lib/components/BrandMark.svelte';
 	import type { ActionData, PageServerData } from './$types';
 
 	let { data, form }: { data: PageServerData; form: ActionData } = $props();
+
+	$effect(() => clearCache());
 </script>
 
 <svelte:head>
@@ -36,6 +39,13 @@
 			{#if data.passwordUpdated && !form?.message}
 				<p class="flash ok">Password updated. Sign in with your new password.</p>
 			{/if}
+			{#if data.verifyFailed && !form?.message}
+				<p class="flash">
+					That confirmation link is invalid or has expired. Sign in to get a new one.
+				</p>
+			{:else if data.verified && !form?.message}
+				<p class="flash ok">Email confirmed. You can sign in.</p>
+			{/if}
 			{#if form?.message}
 				<p class="flash">{form.message}</p>
 			{/if}
@@ -43,5 +53,7 @@
 				<button class="primary-btn" type="submit">Sign in</button>
 			</div>
 		</form>
+		<p class="muted legal-link">New here? <a href={resolve('/signup')}>Create an account</a></p>
+		<p class="muted legal-link"><a href={resolve('/privacy')}>Privacy policy</a></p>
 	</section>
 </div>

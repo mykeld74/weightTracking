@@ -1,12 +1,15 @@
 <script lang="ts">
+	import { clearCache } from '$lib/client/staleCache';
 	import BrandMark from '$lib/components/BrandMark.svelte';
 	import type { PageServerData } from './$types';
 
 	let { data }: { data: PageServerData } = $props();
+
+	$effect(() => clearCache());
 </script>
 
 <svelte:head>
-	<title>Body Ledger · Awaiting approval</title>
+	<title>Body Ledger · Access paused</title>
 </svelte:head>
 
 <div class="auth-shell">
@@ -18,10 +21,10 @@
 				<strong>Body Ledger</strong>
 			</span>
 		</div>
-		<h1>Waiting on approval</h1>
+		<h1>Access paused</h1>
 		<p class="muted">
-			Thanks, {data.name}. An administrator needs to approve <strong>{data.email}</strong> before you
-			can start logging. You’ll get in as soon as that happens — try signing in again later.
+			{data.name}, access for <strong>{data.email}</strong> is currently turned off. An administrator
+			can restore it.
 		</p>
 		<div class="auth-actions">
 			<form method="post" action="/logout">

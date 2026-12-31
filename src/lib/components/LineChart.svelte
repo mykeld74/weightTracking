@@ -239,7 +239,7 @@
 	.tick,
 	.tooltip {
 		font-size: 12px;
-		font-family: 'Figtree', system-ui, sans-serif;
+		font-family: 'Figtree Variable', system-ui, sans-serif;
 		fill: var(--ink-soft);
 	}
 

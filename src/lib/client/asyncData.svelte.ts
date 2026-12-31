@@ -1,3 +1,4 @@
+import { onMount } from 'svelte';
 import { getCached, setCached } from './staleCache';
 
 export type AsyncState<T> = {
@@ -13,12 +14,19 @@ export type AsyncState<T> = {
  *
  * Navigation renders instantly: the page shell paints straight away, this shows
  * the last good value for the same key while the new one streams in, and swaps
- * when it lands. With nothing cached (a fresh page load) `current` is undefined
- * so the caller can show a loading state.
+ * when it lands. With nothing cached `current` is undefined so the caller can
+ * show a loading state.
  */
 export function asyncData<T>(key: () => string, value: () => Promise<T> | T): AsyncState<T> {
 	let settled = $state<{ key: string; data: T } | null>(null);
 	let error = $state('');
+	// Saved values are unknown to the server, so reading them waits until after
+	// hydration to keep the first client render identical to the server's.
+	let mounted = $state(false);
+
+	onMount(() => {
+		mounted = true;
+	});
 
 	$effect(() => {
 		const currentKey = key();
@@ -59,7 +67,7 @@ export function asyncData<T>(key: () => string, value: () => Promise<T> | T): As
 	});
 
 	const fresh = $derived(settled?.key === key() ? settled.data : undefined);
-	const current = $derived(fresh ?? getCached<T>(key()));
+	const current = $derived(fresh ?? (mounted ? getCached<T>(key()) : undefined));
 	const isStale = $derived(fresh === undefined && current !== undefined);
 
 	return {

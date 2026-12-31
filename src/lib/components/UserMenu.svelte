@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { clearCache } from '$lib/client/staleCache';
 	import { resolve } from '$app/paths';
 
 	let {
@@ -11,7 +12,6 @@
 	} = $props();
 
 	let open = $state(false);
-	let inviteActive = $derived(page.url.pathname.startsWith('/invite'));
 	let passwordActive = $derived(page.url.pathname.startsWith('/profile'));
 	let accountsActive = $derived(page.url.pathname.startsWith('/admin'));
 
@@ -48,9 +48,6 @@
 			onclick={(event) => event.stopPropagation()}
 			onkeydown={(event) => event.stopPropagation()}
 		>
-			<a class={{ active: inviteActive }} href={resolve('/invite')} role="menuitem" onclick={close}>
-				Invite
-			</a>
 			<a
 				class={{ active: passwordActive }}
 				href={resolve('/profile')}
@@ -69,7 +66,7 @@
 					Accounts
 				</a>
 			{/if}
-			<form method="post" action={resolve('/logout')}>
+			<form method="post" action={resolve('/logout')} onsubmit={clearCache}>
 				<button class="sign-out" type="submit" role="menuitem">Sign out</button>
 			</form>
 		</div>

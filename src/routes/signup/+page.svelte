@@ -2,11 +2,9 @@
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import BrandMark from '$lib/components/BrandMark.svelte';
-	import type { ActionData, PageServerData } from './$types';
+	import type { ActionData } from './$types';
 
-	let { data, form }: { data: PageServerData; form: ActionData } = $props();
-
-	let canSignUp = $derived(Boolean(data.token) || data.firstAccount);
+	let { form }: { form: ActionData } = $props();
 </script>
 
 <svelte:head>
@@ -22,30 +20,27 @@
 				<strong>Body Ledger</strong>
 			</span>
 		</div>
-		<h1>Create account</h1>
 
-		{#if canSignUp}
+		{#if form?.sentTo}
+			<h1>Check your email</h1>
 			<p class="muted">
-				{data.firstAccount
-					? 'This is the first account. After you sign in you can invite everyone else from the account menu.'
-					: `You’re joining as ${data.email}. You’ll be able to sign in as soon as this is done.`}
+				If <strong>{form.sentTo}</strong> is new to Body Ledger, we have sent it a confirmation link.
+				It expires in one hour. If you already have an account, sign in or reset your password.
 			</p>
+			<div class="auth-actions">
+				<a class="primary-btn" href={resolve('/login')}>Back to sign in</a>
+			</div>
+		{:else}
+			<h1>Create account</h1>
+			<p class="muted">You must be 18 or older.</p>
 			<form method="post" use:enhance>
-				<input type="hidden" name="invite" value={data.token} />
 				<label class="field">
 					Name
 					<input name="name" autocomplete="name" required />
 				</label>
 				<label class="field">
 					Email
-					<input
-						type="email"
-						name="email"
-						value={data.email}
-						autocomplete="email"
-						readonly={!data.firstAccount}
-						required
-					/>
+					<input type="email" name="email" autocomplete="email" required />
 				</label>
 				<label class="field">
 					Password
@@ -65,16 +60,7 @@
 					<a class="ghost-btn" href={resolve('/login')}>Back to sign in</a>
 				</div>
 			</form>
-		{:else}
-			<p class="muted">
-				Body Ledger is invite-only. Ask someone with an account to send you an invitation.
-			</p>
-			{#if form?.message}
-				<p class="flash">{form.message}</p>
-			{/if}
-			<div class="auth-actions">
-				<a class="ghost-btn" href={resolve('/login')}>Back to sign in</a>
-			</div>
 		{/if}
+		<p class="muted legal-link"><a href={resolve('/privacy')}>Privacy policy</a></p>
 	</section>
 </div>

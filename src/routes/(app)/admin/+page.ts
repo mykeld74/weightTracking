@@ -1,11 +1,9 @@
 import { browser } from '$app/environment';
 import type { PageLoad } from './$types';
 import type { ManagedAccount } from '$lib/tracking/users';
-import type { OpenInviteRow } from '../invite/+page';
 
 export type AdminAccounts = {
 	accounts: ManagedAccount[];
-	invites: OpenInviteRow[];
 };
 
 /** No server load, so opening Accounts costs no round trip. */

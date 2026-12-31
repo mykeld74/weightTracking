@@ -1,10 +1,10 @@
 import { fail } from '@sveltejs/kit';
-import { and, count, eq, ne } from 'drizzle-orm';
+import { count, eq } from 'drizzle-orm';
 import type { Actions, RequestEvent } from './$types';
 import { db } from '$lib/server/db';
 import { session, user } from '$lib/server/db/schema';
 import { requireAdmin } from '$lib/server/access';
-import { cancelInvite, sendInviteFromEvent } from '$lib/server/invite';
+import { deleteAccount } from '$lib/server/deleteAccount';
 
 async function targetId(event: RequestEvent, adminId: string) {
 	const id = (await event.request.formData()).get('id')?.toString();
@@ -28,7 +28,7 @@ export const actions: Actions = {
 		if ('error' in target) return target.error;
 
 		await db.update(user).set({ approvedAt: new Date() }).where(eq(user.id, target.id));
-		return { success: true, message: 'Account approved.' };
+		return { success: true, message: 'Access restored.' };
 	},
 	revoke: async (event) => {
 		const admin = requireAdmin(event);
@@ -72,20 +72,13 @@ export const actions: Actions = {
 		const target = await targetId(event, admin.id);
 		if ('error' in target) return target.error;
 
-		// Deletes the account and, via ON DELETE CASCADE, everything that person
-		// logged. The `ne` guard is belt-and-braces on top of targetId().
-		await db.delete(user).where(and(eq(user.id, target.id), ne(user.id, admin.id)));
+		// targetId() has already refused the admin's own account.
+		const [account] = await db
+			.select({ id: user.id, email: user.email })
+			.from(user)
+			.where(eq(user.id, target.id))
+			.limit(1);
+		if (account) await deleteAccount(account);
 		return { success: true, message: 'Account and all of its data deleted.' };
-	},
-	invite: async (event) => {
-		const admin = requireAdmin(event);
-		return sendInviteFromEvent(event, admin);
-	},
-	cancelInvite: async (event) => {
-		requireAdmin(event);
-		const id = (await event.request.formData()).get('id')?.toString();
-		if (!id) return fail(400, { message: 'Missing invitation.' });
-		await cancelInvite(id);
-		return { success: true, message: 'Invitation cancelled.' };
 	}
 };

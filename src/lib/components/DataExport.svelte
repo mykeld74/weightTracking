@@ -46,25 +46,27 @@
 		{/if}
 	</p>
 	<div class="export-actions">
-		<button class="ghost-btn" type="button" disabled={entries.length === 0} onclick={() => exportCsv(entries, 'all')}>
+		<button
+			class="ghost-btn"
+			type="button"
+			disabled={entries.length === 0}
+			onclick={() => exportCsv(entries, 'all')}
+		>
 			CSV · all ({entries.length})
 		</button>
-		<button class="ghost-btn" type="button" disabled={entries.length === 0} onclick={() => exportJson(entries, 'all')}>
+		<button
+			class="ghost-btn"
+			type="button"
+			disabled={entries.length === 0}
+			onclick={() => exportJson(entries, 'all')}
+		>
 			JSON · all ({entries.length})
 		</button>
 		{#if rangeDiffers && rangeEntries}
-			<button
-				class="ghost-btn"
-				type="button"
-				onclick={() => exportCsv(rangeEntries, 'range')}
-			>
+			<button class="ghost-btn" type="button" onclick={() => exportCsv(rangeEntries, 'range')}>
 				CSV · this range ({rangeEntries.length})
 			</button>
-			<button
-				class="ghost-btn"
-				type="button"
-				onclick={() => exportJson(rangeEntries, 'range')}
-			>
+			<button class="ghost-btn" type="button" onclick={() => exportJson(rangeEntries, 'range')}>
 				JSON · this range ({rangeEntries.length})
 			</button>
 		{/if}

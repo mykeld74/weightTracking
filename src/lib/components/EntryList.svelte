@@ -245,7 +245,7 @@
 
 	.val {
 		font-weight: 600;
-		font-family: 'Figtree', system-ui, sans-serif;
+		font-family: 'Figtree Variable', system-ui, sans-serif;
 		padding-right: 8px;
 	}
 

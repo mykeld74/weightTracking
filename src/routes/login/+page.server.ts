@@ -33,7 +33,13 @@ export const load: PageServerLoad = (event) => {
 		redirect(302, landingFor(event.locals.user));
 	}
 
-	return { passwordUpdated: event.url.searchParams.get('reset') === '1' };
+	const params = event.url.searchParams;
+	return {
+		passwordUpdated: params.get('reset') === '1',
+		// Better Auth appends `error` to the callback when a confirmation link fails.
+		verifyFailed: params.has('error'),
+		verified: params.get('verified') === '1'
+	};
 };
 
 export const actions: Actions = {
@@ -55,11 +61,17 @@ export const actions: Actions = {
 		let signedIn;
 		try {
 			signedIn = await auth.api.signInEmail({
-				body: { email, password },
+				body: { email, password, callbackURL: '/login?verified=1' },
 				headers: event.request.headers
 			});
 		} catch (error) {
 			if (error instanceof APIError) {
+				// Only reachable with the right password, so it reveals nothing to a stranger.
+				if (error.body?.code === 'EMAIL_NOT_VERIFIED') {
+					return fail(403, {
+						message: 'Confirm your email first. We have just sent you a new link.'
+					});
+				}
 				return fail(400, { message: signInFailed });
 			}
 			return fail(500, { message: 'Unexpected error.' });

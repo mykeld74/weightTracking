@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { resolve } from '$app/paths';
 	import ProfileBodyForm from '$lib/components/ProfileBodyForm.svelte';
 	import type { ActionData, PageData } from './$types';
 
@@ -84,6 +85,19 @@
 		</form>
 	</section>
 
+	<section class="card">
+		<div class="section-head">
+			<div>
+				<h2>Privacy and account</h2>
+				<p>Read how your data is handled, or permanently delete your account and data.</p>
+			</div>
+		</div>
+		<div class="account-links">
+			<a class="ghost-btn" href={resolve('/privacy')}>Privacy policy</a>
+			<a class="danger-btn" href={resolve('/delete-account')}>Delete account</a>
+		</div>
+	</section>
+
 	{#if data.canUseApi}
 		<section class="card">
 			<div class="section-head">
@@ -162,6 +176,17 @@
 </div>
 
 <style>
+	.account-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 16px;
+	}
+
+	.account-links a {
+		text-decoration: none;
+	}
+
 	.password-form,
 	.key-form {
 		display: grid;

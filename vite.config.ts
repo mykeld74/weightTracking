@@ -3,6 +3,11 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+	build: {
+		// Small font subsets would otherwise be inlined as data: URLs, which the
+		// `font-src 'self'` policy blocks.
+		assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined)
+	},
 	plugins: [
 		sveltekit({
 			compilerOptions: {
@@ -19,8 +24,8 @@ export default defineConfig({
 					'script-src': ['self'],
 					// 'unsafe-inline' covers SSR'd style attributes such as the chart's
 					// `style:--chart-color`; SvelteKit hashes/nonces its own <style> tags.
-					'style-src': ['self', 'unsafe-inline', 'https://fonts.googleapis.com'],
-					'font-src': ['self', 'https://fonts.gstatic.com'],
+					'style-src': ['self', 'unsafe-inline'],
+					'font-src': ['self'],
 					// blob: for the local photo preview, data: for the inlined favicon.
 					'img-src': ['self', 'blob:', 'data:'],
 					'connect-src': ['self'],

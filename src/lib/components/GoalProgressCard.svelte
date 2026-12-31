@@ -119,7 +119,7 @@
 		font-size: 1.05rem;
 		font-weight: 700;
 		letter-spacing: -0.02em;
-		font-family: 'Figtree', system-ui, sans-serif;
+		font-family: 'Figtree Variable', system-ui, sans-serif;
 	}
 
 	.sep {

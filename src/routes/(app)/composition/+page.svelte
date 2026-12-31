@@ -24,10 +24,7 @@
 		type PeriodSelection,
 		type WeekdayKey
 	} from '$lib/tracking/period';
-	import {
-		averageWeeklyChange,
-		pointsForField
-	} from '$lib/tracking/stats';
+	import { averageWeeklyChange, pointsForField } from '$lib/tracking/stats';
 	import Skeleton from '$lib/components/Skeleton.svelte';
 	import { asyncData } from '$lib/client/asyncData.svelte';
 	import type { ActionData, PageData } from './$types';

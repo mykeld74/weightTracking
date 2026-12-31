@@ -146,21 +146,25 @@ export async function sendPasswordResetEmail(input: {
 	});
 }
 
-export async function sendInviteEmail(input: { to: string; url: string }): Promise<void> {
-	const safeUrl = escapeHtml(input.url);
+export async function sendVerificationEmail(input: {
+	to: string;
+	name: string;
+	url: string;
+}): Promise<void> {
+	const greetingName = input.name.trim() || 'there';
 
 	await sendTransactionalEmail({
 		to: input.to,
-		subject: 'You’re invited to Body Ledger',
-		title: 'You’re invited',
-		body: 'Someone invited you to Body Ledger. Create your account with the button below. The link expires in seven days, and you’ll be able to sign in right away.',
-		url: safeUrl,
-		buttonLabel: 'Create your account',
-		logLabel: 'Invite email',
+		subject: 'Confirm your Body Ledger email',
+		title: 'Confirm your email',
+		body: `Hi ${escapeHtml(greetingName)}, use the button below to finish creating your account. The link expires in one hour.`,
+		url: escapeHtml(input.url),
+		buttonLabel: 'Confirm email',
+		logLabel: 'Verification email',
 		text: [
-			'Someone invited you to Body Ledger.',
+			`Hi ${greetingName},`,
 			'',
-			'Use this link to create your account. It expires in seven days, and you’ll be able to sign in right away.',
+			'Use this link to finish creating your Body Ledger account. It expires in one hour.',
 			'',
 			input.url,
 			'',

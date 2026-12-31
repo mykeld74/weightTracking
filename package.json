@@ -23,6 +23,8 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@fontsource-variable/bricolage-grotesque": "^6.0.2",
+		"@fontsource-variable/figtree": "^6.0.0",
 		"@neondatabase/serverless": "^1.1.0",
 		"@sveltejs/adapter-netlify": "^6.0.4",
 		"@sveltejs/kit": "^2.63.0",

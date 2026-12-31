@@ -13,10 +13,10 @@ pnpm dev
 
 ## Accounts and access
 
-Signup is **invite-only**. Any approved user can send an invitation from the
-account menu (name → **Invite**); admins can also invite from **Accounts**.
-The recipient creates a password and is approved automatically as a regular
-user (never an admin). Promote someone later if they should manage accounts.
+Signup is **open**. New accounts must confirm their email address before they
+can sign in, so production needs a verified Resend sending domain. When
+upgrading from the invite-only version, run `pnpm db:upgrade` once **before**
+deploying so existing accounts stay able to sign in.
 
 Change your password from the same menu (name → **Change password**).
 
@@ -33,8 +33,7 @@ pnpm admin:bootstrap mike@msdweb.pro
 
 It is safe to re-run; it only ever grants. Falls back to `$ADMIN_EMAIL`, then
 to `mike@msdweb.pro`, when no address is given. On a fresh database, create
-the first account at `/signup` (no invite needed when there are zero users),
-then run bootstrap.
+an account at `/signup`, confirm the email, then run bootstrap.
 
 ## Demo account
 

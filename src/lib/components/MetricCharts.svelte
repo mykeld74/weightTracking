@@ -61,15 +61,13 @@
 						<strong class="numeric">{signedValue(stats.change, field.decimals)}</strong>
 						{#if weeklyChange != null}
 							<small class="weekly-change"
-								>{signedValue(weeklyChange, rateDecimals)}{field.unit
-									? ` ${field.unit}`
-									: ''} / week</small
+								>{signedValue(weeklyChange, rateDecimals)}{field.unit ? ` ${field.unit}` : ''} / week</small
 							>
-							<small
-								>{formatShortDate(stats.first.date)} → {formatShortDate(stats.last.date)}</small
+							<small>{formatShortDate(stats.first.date)} → {formatShortDate(stats.last.date)}</small
 							>
 						{:else}
-							<small>{formatShortDate(stats.first.date)} → {formatShortDate(stats.last.date)}</small>
+							<small>{formatShortDate(stats.first.date)} → {formatShortDate(stats.last.date)}</small
+							>
 						{/if}
 					</article>
 					<article class="summary-card latest">
